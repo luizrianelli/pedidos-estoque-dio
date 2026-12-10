@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedidos e Estoque</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px system-ui, sans-serif; color: #192a2e; background: #eef4f2; }
+header { background: #103d39; color: white; padding: 30px max(5vw, 24px); }
+h1, h2 { margin: 0 0 12px; } h2 { font-size: 1.15rem; }
+main { max-width: 1100px; margin: auto; padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+section { background: white; border: 1px solid #d6e1dd; border-radius: 12px; padding: 20px; min-width: 0; }
+label { display: grid; gap: 5px; margin-bottom: 12px; }
+input, select, button { font: inherit; padding: 8px 10px; border-radius: 6px; border: 1px solid #a1b6af; min-width: 0; }
+button { background: #13685d; color: white; cursor: pointer; }
+button:disabled { opacity: .55; cursor: wait; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; border-bottom: 1px solid #e1e9e6; padding: 8px; overflow-wrap: anywhere; }
+td input { width: 76px; }
+#status { grid-column: 1 / -1; margin: 0; color: #174d46; }
+#status.erro { color: #a12723; }
+@media (max-width: 720px) { main { grid-template-columns: 1fr; padding: 14px; } }
+</style>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header><h1>Pedidos e Estoque</h1></header>
+<main>
+<p id="status" role="status"></p>
+<section>
+<h2>Cadastrar produto</h2>
+<form id="produto">
+<label>Nome <input name="nome" required maxlength="100"></label>
+<label>Preço (R$) <input name="preco" type="number" required min="0.01" max="9999999999.99" step="0.01"></label>
+<label>Estoque inicial <input name="estoque" type="number" required min="0" max="2147483647"></label>
+<button>Cadastrar produto</button>
+</form>
+</section>
+<section>
+<h2>Consultar pedido</h2>
+<form id="consulta">
+<label>Número do pedido <input name="id" type="number" required min="1"></label>
+<button>Consultar</button>
+</form>
+<div id="resultado" aria-live="polite"></div>
+</section>
+<section style="grid-column: 1 / -1">
+<h2>Estoque e novo pedido</h2>
+<form id="pedido">
+<table>
+<thead><tr><th>Produto</th><th>Preço</th><th>Disponível</th><th>Quantidade</th></tr></thead>
+<tbody id="catalogo"></tbody>
+</table>
+<p id="vazio">Cadastre um produto para começar.</p>
+<label>Desconto <select name="desconto"><option value="SEM_DESCONTO">Sem desconto</option><option value="PROMOCIONAL">Promocional (10%)</option></select></label>
+<button>Confirmar pedido</button>
+</form>
+</section>
+</main>
+</body>
+</html>
